@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secundaria Aprende – EEM 3 DE 13</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #4ECDC4;
+    --teal-dark: #2BAAAA;
+    --yellow: #F5C518;
+    --navy: #1A2B4A;
+    --navy-light: #243660;
+    --white: #FFFFFF;
+    --gray-light: #F4F5F7;
+    --gray: #E8E9ED;
+    --red-accent: #E8445A;
+    --green-accent: #3CB371;
+    --orange-accent: #FF8C42;
+    --text-dark: #1A2B4A;
+    --text-mid: #3D4F6E;
+    /* Orient colour: slate-blue (not yellow, not teal) */
+    --orient: #4A6FA5;
+    --orient-light: rgba(74,111,165,0.18);
+    --orient-dark: #2d4d7a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Archivo', sans-serif; background: var(--gray-light); color: var(--text-dark); overflow-x: hidden; }
+
+  /* ── HEADER ── */
+  header { background: var(--navy); color: white; }
+  .header-bar { background: var(--teal); height: 6px; }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 24px 40px 28px; gap: 20px; flex-wrap: wrap; }
+  .header-left { display: flex; align-items: center; gap: 18px; }
+  .header-title h1 { font-family: 'Archivo',sans-serif; font-size: 28px; font-weight: 900; line-height: 1.1; color: var(--teal); }
+  .header-title p { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 4px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+  .school-badge { background: var(--yellow); color: var(--navy); font-family: 'Archivo',sans-serif; font-weight: 800; font-size: 13px; padding: 10px 18px; border-radius: 10px; text-align: center; line-height: 1.4; }
+  .school-badge .school-name { font-size: 16px; display: block; }
+
+  /* ── TABS ── */
+  .tabs { background: var(--navy-light); display: flex; overflow-x: auto; padding: 0 40px; border-bottom: 3px solid var(--teal); }
+  .tab-btn { background: none; border: none; color: rgba(255,255,255,0.55); font-family: 'Archivo',sans-serif; font-weight: 700; font-size: 12.5px; padding: 14px 20px; cursor: pointer; transition: all 0.25s; white-space: nowrap; position: relative; text-transform: uppercase; }
+  .tab-btn.active { color: var(--teal); }
+  .tab-btn.active::after { content: ''; position: absolute; bottom: -3px; left: 0; right: 0; height: 3px; background: var(--teal); }
+  .tab-btn:hover:not(.active) { color: rgba(255,255,255,0.85); }
+
+  /* ── MAIN ── */
+  main { padding: 32px 40px 50px; max-width: 1100px; margin: 0 auto; }
+  .panel { display: none; animation: fadeIn 0.35s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ── TITLES ── */
+  .section-label { font-family: 'Archivo',sans-serif; font-weight: 800; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--teal-dark); margin-bottom: 6px; }
+  .section-title { font-family: 'Archivo',sans-serif; font-weight: 900; font-size: 26px; color: var(--navy); margin-bottom: 6px; line-height: 1.2; }
+  .section-desc { font-size: 14.5px; color: var(--text-mid); line-height: 1.65; margin-bottom: 28px; }
+
+  /* ── OVERVIEW cards (2-col) ── */
+  .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+  @media(max-width:700px){ .overview-grid { grid-template-columns: 1fr; } }
+  .overview-card { background: white; border-radius: 14px; padding: 22px 24px; border-left: 5px solid var(--teal); box-shadow: 0 2px 12px rgba(26,43,74,0.08); }
+  .overview-card.c-yellow { border-left-color: var(--yellow); }
+  .overview-card.c-red    { border-left-color: var(--red-accent); }
+  .overview-card.c-green  { border-left-color: var(--green-accent); }
+  .overview-card.c-navy   { border-left-color: var(--navy); }
+  .overview-card h3 { font-family: 'Archivo',sans-serif; font-weight: 800; font-size: 14.5px; margin-bottom: 8px; color: var(--navy); display: flex; align-items: center; gap: 10px; }
+  .overview-card p { font-size: 13px; color: var(--text-mid); line-height: 1.62; }
+
+  /* ── PRINCIPLE cards (4-col grid) ── */
+  .principles-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 28px; }
+  @media(max-width:900px){ .principles-grid { grid-template-columns: 1fr 1fr; } }
+  @media(max-width:500px){ .principles-grid { grid-template-columns: 1fr; } }
+  .prin-card { background: white; border-radius: 14px; padding: 20px 18px; box-shadow: 0 2px 12px rgba(26,43,74,0.07); border-top: 4px solid var(--teal); transition: transform 0.2s; }
+  .prin-card:hover { transform: translateY(-3px); }
+  .prin-card.p2 { border-top-color: var(--yellow); }
+  .prin-card.p3 { border-top-color: var(--green-accent); }
+  .prin-card.p4 { border-top-color: var(--red-accent); }
+  .prin-icon { margin-bottom: 12px; }
+  .prin-num { display: inline-block; background: var(--navy); color: var(--teal); font-family: 'Archivo',sans-serif; font-weight: 900; font-size: 11px; border-radius: 20px; padding: 2px 10px; margin-bottom: 8px; }
+  .prin-card h4 { font-family: 'Archivo',sans-serif; font-weight: 800; font-size: 13px; color: var(--navy); margin-bottom: 7px; line-height: 1.3; }
+  .prin-card p { font-size: 12px; color: var(--text-mid); line-height: 1.58; }
+
+  /* SVG icons */
+  .svg-icon { display: block; margin-bottom: 10px; }
+
+  /* ── FORMATION DIAGRAM ── */
+  .formation-diagram { background: white; border-radius: 16px; padding: 30px; box-shadow: 0 2px 16px rgba(26,43,74,0.08); margin-bottom: 28px; }
+  .diagram-title { font-family: 'Archivo',sans-serif; font-weight: 900; font-size: 17px; color: var(--navy); text-align: center; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .diagram-title::before,.diagram-title::after { content:''; flex:1; height:2px; background:linear-gradient(to right,transparent,var(--teal)); }
+  .diagram-title::after { background:linear-gradient(to left,transparent,var(--teal)); }
+  .diagram-columns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media(max-width:700px){ .diagram-columns { grid-template-columns: 1fr; } }
+  .diag-col { display: flex; flex-direction: column; gap: 10px; }
+  .diag-col-header { color: white; font-family: 'Archivo',sans-serif; font-weight: 800; font-size: 12px; text-align: center; padding: 10px; border-radius: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .diag-item { background: var(--gray-light); border: 1.5px solid var(--gray); border-radius: 8px; padding: 10px 12px; font-size: 12.5px; font-weight: 600; color: var(--navy); display: flex; align-items: center; gap: 8px; cursor: pointer; transition: all 0.2s; position: relative; }
+  .diag-item:hover { border-color: var(--teal); background: rgba(78,205,196,0.07); }
+  .diag-item .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .diag-item .badge { font-size: 10px; background: var(--teal); color: white; border-radius: 4px; padding: 2px 6px; margin-left: auto; font-weight: 700; white-space: nowrap; }
+  .diag-item .badge.yellow { background: var(--yellow); color: var(--navy); }
+  .diag-item .badge.red { background: var(--red-accent); }
+  .tooltip-box { display: none; position: absolute; top: calc(100% + 8px); left: 0; background: var(--navy); color: white; font-size: 11.5px; padding: 12px 14px; border-radius: 8px; width: 250px; z-index: 100; line-height: 1.5; font-weight: 400; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+  .diag-item:hover .tooltip-box { display: block; }
+  .tooltip-row { display: flex; gap: 6px; margin-bottom: 5px; align-items: flex-start; }
+  .tooltip-row:last-child { margin-bottom: 0; }
+  .tooltip-label { font-weight: 700; color: var(--teal); white-space: nowrap; font-size: 10.5px; flex-shrink: 0; }
+  .tooltip-val { font-size: 11px; }
+
+  /* ── SPACES PANEL ── */
+  .spaces-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+  .space-tab { background: white; border: 2px solid var(--gray); color: var(--text-mid); font-family: 'Archivo',sans-serif; font-weight: 700; font-size: 12px; padding: 9px 18px; border-radius: 30px; cursor: pointer; transition: all 0.2s; text-transform: uppercase; }
+  .space-tab.active { background: var(--navy); border-color: var(--navy); color: white; }
+  .space-tab:hover:not(.active) { border-color: var(--teal); color: var(--navy); }
+  .space-content { display: none; }
+  .space-content.active { display: block; animation: fadeIn 0.3s ease; }
+  .space-header { border-radius: 14px 14px 0 0; padding: 20px 24px 16px; color: white; }
+  .space-header.tronc { background: var(--navy); }
+  .space-header.lab { background: var(--teal-dark); }
+  .space-header.tall { background: var(--orange-accent); }
+  .space-header h3 { font-family: 'Archivo',sans-serif; font-weight: 900; font-size: 20px; margin-bottom: 4px; }
+  .space-header p { font-size: 13px; opacity: 0.88; line-height: 1.5; }
+  .space-body { background: white; border-radius: 0 0 14px 14px; padding: 24px; box-shadow: 0 4px 16px rgba(26,43,74,0.09); margin-bottom: 20px; }
+  .space-body h4 { font-family: 'Archivo',sans-serif; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--teal-dark); margin-bottom: 10px; margin-top: 16px; }
+  .space-body h4:first-child { margin-top: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+  .chip { background: var(--gray-light); border: 1.5px solid var(--gray); border-radius: 20px; font-size: 12.5px; font-weight: 700; color: var(--navy); padding: 5px 13px; }
+  .chip.teal { background: rgba(78,205,196,0.12); border-color: var(--teal); color: var(--teal-dark); }
+  .chip.yellow { background: rgba(245,197,24,0.15); border-color: var(--yellow); color: #8a6e00; }
+  .info-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 16px; }
+  .info-stat { background: var(--gray-light); border-radius: 10px; padding: 14px; text-align: center; }
+  .info-stat .num { font-family: 'Archivo',sans-serif; font-weight: 900; font-size: 28px; color: var(--navy); display: block; line-height: 1; }
+  .info-stat .num.teal { color: var(--teal-dark); }
+  .info-stat .num.yellow { color: #9a7a00; }
+  .info-stat small { font-size: 11.5px; color: var(--text-mid); font-weight: 600; }
+  ul.feature-list { list-style: none; margin-top: 12px; }
+  ul.feature-list li { padding: 7px 0; border-bottom: 1px solid var(--gray); font-size: 13.5px; color: var(--text-mid); display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
+  ul.feature-list li:last-child { border-bottom: none; }
+  ul.feature-list li::before { content:'▸'; color: var(--teal); font-size: 12px; margin-top: 2px; flex-shrink: 0; }
+
+  /* ── EEM ── */
+  .orientacion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 28px; }
+  @media(max-width:700px){ .orientacion-grid { grid-template-columns: 1fr; } }
+  .orient-card { border-radius: 14px; overflow: hidden; box-shadow: 0 4px 16px rgba(26,43,74,0.1); }
+  .orient-card-header { padding: 18px 20px; color: white; font-family: 'Archivo',sans-serif; }
+  .orient-card-header.blue  { background: #1A2B4A; }
+  .orient-card-header.green { background: #1a5c30; }
+  .orient-card-header h3 { font-size: 18px; font-weight: 900; margin-bottom: 3px; }
+  .orient-card-header p { font-size: 12px; opacity: 0.8; }
+  .orient-card-body { background: white; padding: 18px 20px; }
+  .orient-item { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--gray); font-size: 12.5px; color: var(--text-mid); }
+  .orient-item:last-child { border: none; }
+  .orient-item--expandable { cursor: pointer; }
+  .orient-item--expandable:hover { background: rgba(78,205,196,0.05); margin: 0 -4px; padding-left: 4px; padding-right: 4px; border-radius: 4px; }
+  .orient-item-title { flex: 1; font-weight: 600; }
+  .orient-expand-icon { font-size: 14px; color: var(--teal-dark); transition: transform 0.2s; flex-shrink: 0; }
+  .orient-item--expandable.open .orient-expand-icon { transform: rotate(180deg); }
+  .orient-detail { display: none; font-size: 12px; color: var(--text-mid); background: rgba(78,205,196,0.06); border-left: 3px solid var(--teal); padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 0 0 4px 0; line-height: 1.55; }
+  .orient-detail.open { display: block; }
+  .orient-tag { font-size: 10.5px; font-weight: 700; border-radius: 4px; padding: 2px 7px; white-space: nowrap; }
+  .orient-tag.lab  { background: rgba(78,205,196,0.15); color: var(--teal-dark); }
+  .orient-tag.tall { background: rgba(255,140,66,0.15); color: #c45a00; }
+  .orient-tag.proy { background: rgba(245,197,24,0.2);  color: #8a6e00; }
+  .ingles-badge { background: var(--navy); color: white; border-radius: 14px; padding: 22px 28px; display: flex; align-items: center; gap: 20px; margin-bottom: 28px; box-shadow: 0 4px 16px rgba(26,43,74,0.15); border-left: 6px solid var(--teal); }
+  .ingles-flag { font-size: 48px; }
+  .ingles-text h3 { font-family: 'Archivo',sans-serif; font-weight: 900; font-size: 18px; margin-bottom: 5px; }
+  .ingles-text p { font-size: 13px; opacity: 0.85; line-height: 1.5; }
+
+  /* ── TRAYECTO ── */
+  .trayecto-outer { background: white; border-radius: 16px; padding: 20px 24px; box-shadow: 0 2px 16px rgba(26,43,74,0.08); margin-bottom: 20px; overflow-x: auto; }
+  .trayecto-section-label { font-family: 'Archivo',sans-serif; font-weight: 800; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-mid); margin-bottom: 10px; }
+  .years-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 8px; min-width: 680px; }
+  .nivel-col { border-radius: 10px; overflow: hidden; }
+  .nivel-col-head { background: var(--navy); color: var(--teal); font-family: 'Archivo',sans-serif; font-weight: 900; font-size: 12px; text-align: center; padding: 9px 4px; }
+  .nivel-col-body { border: 1px solid var(--gray); border-top: none; border-radius: 0 0 8px 8px; overflow: hidden; }
+  .tronc-section { background: rgba(245,197,24,0.13); padding: 5px; display: flex; flex-direction: column; gap: 3px; border-bottom: 2px dashed var(--gray); }
+  .tronc-block { background: rgba(245,197,24,0.6); border-radius: 4px; padding: 4px 5px; font-size: 9px; font-weight: 800; color: var(--navy); text-align: center; line-height: 1.2; }
+  .cuatri-row { display: grid; grid-template-columns: 1fr 1fr; }
+  .cuatri-col { display: flex; flex-direction: column; gap: 3px; padding: 5px 4px; }
+  .cuatri-col:first-child { border-right: 1px dashed var(--gray); }
+  .cuatri-label { font-size: 7.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; color: var(--text-mid); text-align: center; margin-bottom: 2px; opacity: 0.65; }
+  .yblock { border-radius: 4px; padding: 3px 4px; font-size: 8.5px; font-weight: 700; line-height: 1.25; text-align: center; }
+  .yblock.labgen { background: rgba(78,205,196,0.25); color: #1a8080; }
+  /* ed fisica: gris azulado */
+  .yblock.ef { background: rgba(80,100,140,0.15); color: #405070; }
+  .yblock.artes { background: rgba(130,90,200,0.16); color: #5a3b90; }
+  .yblock.tec { background: rgba(255,140,66,0.22); color: #c45a00; }
+  /* orient: slate blue */
+  .yblock.orient { background: var(--orient-light); color: var(--orient-dark); }
+  .yblock.pvf { background: rgba(74,111,165,0.35); color: var(--orient-dark); font-weight: 900; font-size: 7.5px; }
+
+  /* ── METODOLOGIA ── */
+  .metod-section { background: white; border-radius: 14px; padding: 24px; box-shadow: 0 2px 12px rgba(26,43,74,0.07); margin-bottom: 20px; }
+  .metod-section-title { font-family: 'Archivo',sans-serif; font-weight: 900; font-size: 16px; color: var(--navy); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+  .metod-section-title .mtag { font-size: 10px; background: var(--teal); color: white; border-radius: 4px; padding: 2px 8px; font-weight: 700; text-transform: uppercase; }
+  .metod-divider { border: none; border-top: 2px dashed var(--gray); margin: 6px 0 18px; }
+  .metod-desc { font-size: 13.5px; color: var(--text-mid); line-height: 1.65; margin-bottom: 14px; }
+  .metod-list { list-style: none; }
+  .metod-list li { padding: 7px 0; border-bottom: 1px solid var(--gray); font-size: 13px; color: var(--text-mid); line-height: 1.5; display: flex; gap: 8px; align-items: flex-start; }
+  .metod-list li:last-child { border-bottom: none; }
+  .metod-num { font-family: 'Archivo',sans-serif; font-weight: 900; font-size: 12px; color: var(--teal-dark); flex-shrink: 0; min-width: 18px; }
+  .estrategia-block { border: 1.5px solid var(--gray); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+  .estrategia-block:last-child { margin-bottom: 0; }
+  .estrategia-title { font-family: 'Archivo',sans-serif; font-weight: 800; font-size: 14px; color: var(--navy); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .estrategia-sub { font-size: 12.5px; color: var(--text-mid); margin-bottom: 5px; }
+  .estrategia-sub strong { color: var(--navy); }
+  .capacidades-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; }
+  @media(max-width:700px){ .capacidades-grid { grid-template-columns: 1fr 1fr; } }
+  .cap-pill-wrap { position: relative; }
+  .cap-pill { background: var(--gray-light); border: 2px solid var(--teal); border-radius: 30px; padding: 10px 8px; text-align: center; font-family: 'Archivo',sans-serif; font-weight: 800; font-size: 11.5px; color: var(--navy); line-height: 1.3; cursor: default; transition: background 0.2s; }
+  .cap-pill-wrap:hover .cap-pill { background: rgba(78,205,196,0.15); }
+  .cap-tooltip { display: none; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: var(--navy); color: white; font-size: 11.5px; padding: 11px 14px; border-radius: 8px; width: 220px; z-index: 200; line-height: 1.5; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+  .cap-tooltip::after { content:''; position:absolute; top:100%; left:50%; transform:translateX(-50%); border:6px solid transparent; border-top-color:var(--navy); }
+  .cap-pill-wrap:hover .cap-tooltip { display: block; }
+  .articulacion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media(max-width:700px){ .articulacion-grid { grid-template-columns: 1fr; } }
+  .artic-item { background: var(--gray-light); border-left: 4px solid var(--teal); border-radius: 0 8px 8px 0; padding: 12px 14px; font-size: 12.5px; color: var(--text-mid); line-height: 1.55; }
+  .artic-item strong { color: var(--navy); display: block; margin-bottom: 4px; }
+  .pvf-box { background: var(--navy); color: white; border-radius: 12px; padding: 20px 24px; margin-top: 4px; }
+  .pvf-box h4 { font-family: 'Archivo',sans-serif; font-weight: 900; font-size: 15px; color: var(--teal); margin-bottom: 8px; }
+  .pvf-box p { font-size: 13px; opacity: 0.88; line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy); color: rgba(255,255,255,0.5); text-align: center; padding: 16px; font-size: 12px; margin-top: 30px; }
+  footer strong { color: var(--teal); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-bar"></div>
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="header-title">
+        <h1>Secundaria Aprende</h1>
+        <p>Infografía interactiva para docentes</p>
+      </div>
+    </div>
+    <div class="school-badge">
+      <span class="school-name">EEM N° 3 DE 13</span>
+      Orientaciones: Informática · Energía y Sustentabilidad<br>
+      <strong>✦ Intensificada en Inglés</strong>
+    </div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active"  onclick="showPanel('overview',this)">¿Qué es?</button>
+  <button class="tab-btn"         onclick="showPanel('estructura',this)">Estructura curricular</button>
+  <button class="tab-btn"         onclick="showPanel('espacios',this)">Espacios curriculares</button>
+  <button class="tab-btn"         onclick="showPanel('trayecto',this)">Trayecto completo</button>
+  <button class="tab-btn"         onclick="showPanel('eem',this)">EEM 3 DE 13 – Orientaciones</button>
+  <button class="tab-btn"         onclick="showPanel('metodologia',this)">Metodología</button>
+</div>
+
+<main>
+
+<!-- ══════════════════════════════════════════
+     PANEL: ¿QUÉ ES?
+══════════════════════════════════════════ -->
+<div id="panel-overview" class="panel active">
+  <div class="section-label">Presentación</div>
+  <div class="section-title">¿Qué es Secundaria Aprende?</div>
+  <div class="section-desc">Una innovación curricular de la Ciudad de Buenos Aires para la escuela secundaria que reorganiza los espacios de aprendizaje, diversifica los formatos y propone trayectorias formativas más significativas, activas y conectadas con la realidad.</div>
+
+  <!-- Dos campos — mismos cards de borde -->
+  <div class="overview-grid" style="margin-bottom:20px;">
+    <div class="overview-card c-yellow">
+      <h3>
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="20" height="20" rx="5" stroke="#F5C518" stroke-width="2"/>
+          <path d="M6 11h10M11 6v10" stroke="#F5C518" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Dos campos de formación
+      </h3>
+      <p>La propuesta organiza los contenidos en <strong>Formación General</strong> — común a todas las orientaciones — y <strong>Formación Específica</strong> — propia de cada orientación —. Ambas se articulan a lo largo de toda la trayectoria.</p>
+    </div>
+    <div class="overview-card">
+      <h3>
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="20" height="20" rx="5" stroke="#4ECDC4" stroke-width="2"/>
+          <path d="M6 11h10M11 6v10" stroke="#4ECDC4" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Tres formatos de espacios
+      </h3>
+      <p>Se distinguen <strong>Espacios Troncales</strong>, <strong>Laboratorios</strong> y <strong>Talleres</strong> — cada uno con énfasis distinto: estudio sistemático, indagación interdisciplinaria o producción creativa.</p>
+    </div>
+  </div>
+
+  <!-- 4 principios -->
+  <div class="section-label" style="margin-bottom:8px;">Cuatro principios fundamentales de Secundaria Aprende</div>
+  <div class="principles-grid">
+
+    <!-- Principio 1: tres círculos conectados -->
+    <div class="prin-card">
+      <div class="prin-icon">
+        <svg width="48" height="32" viewBox="0 0 48 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="8"  cy="16" r="7" stroke="#4ECDC4" stroke-width="2"/>
+          <circle cx="24" cy="8"  r="7" stroke="#4ECDC4" stroke-width="2"/>
+          <circle cx="40" cy="16" r="7" stroke="#4ECDC4" stroke-width="2"/>
+          <line x1="15" y1="13" x2="17" y2="11" stroke="#4ECDC4" stroke-width="1.5"/>
+          <line x1="31" y1="11" x2="33" y2="13" stroke="#4ECDC4" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="prin-num">Principio 1</div>
+      <h4>Integración de los aprendizajes</h4>
+      <p>Abordaje de problemas complejos de la realidad mediante el diálogo entre distintas disciplinas. El conocimiento se construye a partir de resolver problemas reales.</p>
+    </div>
+
+    <!-- Principio 2: cabeza con engranajes -->
+    <div class="prin-card p2">
+      <div class="prin-icon">
+        <svg width="48" height="34" viewBox="0 0 48 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- silueta cabeza -->
+          <path d="M18 28 C18 28 14 26 13 20 C12 14 15 8 22 7 C29 6 33 12 32 19 C31 24 28 27 28 27 L26 30 L22 31 L18 30 Z" stroke="#F5C518" stroke-width="2" fill="none"/>
+          <!-- engranaje peq 1 -->
+          <circle cx="36" cy="8" r="4" stroke="#F5C518" stroke-width="1.5"/>
+          <line x1="36" y1="3" x2="36" y2="1" stroke="#F5C518" stroke-width="1.5"/>
+          <line x1="36" y1="13" x2="36" y2="15" stroke="#F5C518" stroke-width="1.5"/>
+          <line x1="31" y1="8" x2="29" y2="8" stroke="#F5C518" stroke-width="1.5"/>
+          <line x1="41" y1="8" x2="43" y2="8" stroke="#F5C518" stroke-width="1.5"/>
+          <!-- engranaje peq 2 -->
+          <circle cx="42" cy="18" r="3" stroke="#F5C518" stroke-width="1.5"/>
+          <line x1="42" y1="14" x2="42" y2="12" stroke="#F5C518" stroke-width="1.5"/>
+          <line x1="42" y1="22" x2="42" y2="24" stroke="#F5C518" stroke-width="1.5"/>
+          <line x1="38" y1="18" x2="36" y2="18" stroke="#F5C518" stroke-width="1.5"/>
+          <line x1="46" y1="18" x2="48" y2="18" stroke="#F5C518" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="prin-num" style="color:var(--yellow);">Principio 2</div>
+      <h4>Desarrollo de capacidades</h4>
+      <p>Desarrollo sistemático e integral de habilidades a través de situaciones desafiantes y metodologías activas como proyectos y análisis de casos. El estudiante aprende haciendo.</p>
+    </div>
+
+    <!-- Principio 3: camino con hitos -->
+    <div class="prin-card p3">
+      <div class="prin-icon">
+        <svg width="48" height="24" viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 20 Q12 4 24 12 Q36 20 46 4" stroke="#3CB371" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="2"  cy="20" r="3" fill="#3CB371"/>
+          <circle cx="16" cy="10" r="3" fill="#3CB371"/>
+          <circle cx="30" cy="16" r="3" fill="#3CB371"/>
+          <circle cx="46" cy="4"  r="3" fill="#3CB371"/>
+        </svg>
+      </div>
+      <div class="prin-num" style="color:var(--green-accent);">Principio 3</div>
+      <h4>Avance continuo</h4>
+      <p>Trayectorias vinculadas al progreso real de aprendizaje, sin condicionamientos de promoción anualizada o por curso.</p>
+    </div>
+
+    <!-- Principio 4: flechas en distintas direcciones -->
+    <div class="prin-card p4">
+      <div class="prin-icon">
+        <svg width="48" height="34" viewBox="0 0 48 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- flecha arriba -->
+          <path d="M24 16 L24 4 M24 4 L20 9 M24 4 L28 9" stroke="#E8445A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- flecha abajo -->
+          <path d="M24 18 L24 30 M24 30 L20 25 M24 30 L28 25" stroke="#E8445A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- flecha izquierda -->
+          <path d="M22 17 L10 17 M10 17 L15 13 M10 17 L15 21" stroke="#E8445A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- flecha derecha -->
+          <path d="M26 17 L38 17 M38 17 L33 13 M38 17 L33 21" stroke="#E8445A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="prin-num" style="color:var(--red-accent);">Principio 4</div>
+      <h4>Creciente autonomía estudiantil</h4>
+      <p>El protagonismo de los estudiantes en la toma de decisiones sobre su propio proceso formativo e intereses, especialmente en los espacios electivos.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PANEL: TRAYECTO COMPLETO
+══════════════════════════════════════════ -->
+<div id="panel-trayecto" class="panel">
+  <div class="section-label">Recorrido formativo</div>
+  <div class="section-title">Trayecto completo — 5 niveles</div>
+  <div class="section-desc">Los espacios troncales recorren toda la secundaria como materias anuales. Laboratorios y talleres se distribuyen en cuatrimestres a lo largo de los 5 niveles. La formación orientada se incorpora gradualmente desde el 3° nivel. Cada columna está dividida en sus dos cuatrimestres.</div>
+
+  <!-- FORMACIÓN GENERAL -->
+  <div class="trayecto-outer">
+    <div class="trayecto-section-label">📚 Formación General</div>
+    <div class="years-grid">
+
+      <!-- NIVEL 1 -->
+      <div class="nivel-col">
+        <div class="nivel-col-head">NIVEL 1</div>
+        <div class="nivel-col-body">
+          <div class="tronc-section">
+            <div class="tronc-block">Lengua y Lit. I</div>
+            <div class="tronc-block">Matemática I</div>
+            <div class="tronc-block">Inglés I</div>
+          </div>
+          <div class="cuatri-row">
+            <div class="cuatri-col">
+              <div class="cuatri-label">1° cuatri</div>
+              <div class="yblock labgen">Cs.Soc.Hum.</div>
+              <div class="yblock labgen">Cs.Naturales</div>
+              <div class="yblock ef">Ed.Física</div>
+              <div class="yblock artes">Artes</div>
+            </div>
+            <div class="cuatri-col">
+              <div class="cuatri-label">2° cuatri</div>
+              <div class="yblock labgen">Cs.Soc.Hum.</div>
+              <div class="yblock labgen">Cs.Naturales</div>
+              <div class="yblock ef">Ed.Física</div>
+              <div class="yblock tec">Tecnología</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NIVEL 2 -->
+      <div class="nivel-col">
+        <div class="nivel-col-head">NIVEL 2</div>
+        <div class="nivel-col-body">
+          <div class="tronc-section">
+            <div class="tronc-block">Lengua y Lit. II</div>
+            <div class="tronc-block">Matemática II</div>
+            <div class="tronc-block">Inglés II</div>
+          </div>
+          <div class="cuatri-row">
+            <div class="cuatri-col">
+              <div class="cuatri-label">1° cuatri</div>
+              <div class="yblock labgen">Cs.Soc.Hum.</div>
+              <div class="yblock labgen">Cs.Naturales</div>
+              <div class="yblock ef">Ed.Física</div>
+              <div class="yblock artes">Artes</div>
+            </div>
+            <div class="cuatri-col">
+              <div class="cuatri-label">2° cuatri</div>
+              <div class="yblock labgen">Cs.Soc.Hum.</div>
+              <div class="yblock labgen">Cs.Naturales</div>
+              <div class="yblock ef">Ed.Física</div>
+              <div class="yblock tec">Tecnología</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NIVEL 3 -->
+      <div class="nivel-col">
+        <div class="nivel-col-head">NIVEL 3</div>
+        <div class="nivel-col-body">
+          <div class="tronc-section">
+            <div class="tronc-block">Lengua y Lit. III</div>
+            <div class="tronc-block">Matemática III</div>
+            <div class="tronc-block">Inglés III</div>
+          </div>
+          <div class="cuatri-row">
+            <div class="cuatri-col">
+              <div class="cuatri-label">1° cuatri</div>
+              <div class="yblock labgen">Cs.Soc.Hum.</div>
+              <div class="yblock labgen">Cs.Naturales</div>
+              <div class="yblock ef">Ed.Física</div>
+              <div class="yblock artes">Artes</div>
+              <div class="yblock tec">Tecnología</div>
+            </div>
+            <div class="cuatri-col">
+              <div class="cuatri-label">2° cuatri</div>
+              <div class="yblock labgen">Cs.Soc.Hum.</div>
+              <div class="yblock labgen">Cs.Naturales</div>
+              <div class="yblock ef">Ed.Física</div>
+              <div class="yblock artes">Artes</div>
+              <div class="yblock tec">Tecnología</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NIVEL 4 -->
+      <div class="nivel-col">
+        <div class="nivel-col-head">NIVEL 4</div>
+        <div class="nivel-col-body">
+          <div class="tronc-section">
+            <div class="tronc-block">Lengua y Lit. IV</div>
+            <div class="tronc-block">Matemática IV</div>
+            <div class="tronc-block">Inglés IV</div>
+          </div>
+          <div class="cuatri-row">
+            <div class="cuatri-col">
+              <div class="cuatri-label">1° cuatri</div>
+              <div class="yblock labgen">Cs.Soc.Hum.</div>
+              <div class="yblock labgen">Cs.Naturales</div>
+              <div class="yblock ef">Ed.Física</div>
+              <div class="yblock artes">Artes</div>
+              <div class="yblock tec">Tecnología</div>
+            </div>
+            <div class="cuatri-col">
+              <div class="cuatri-label">2° cuatri</div>
+              <div class="yblock labgen">Cs.Soc.Hum.</div>
+              <div class="yblock labgen">Cs.Naturales</div>
+              <div class="yblock ef">Ed.Física</div>
+              <div class="yblock artes">Artes</div>
+              <div class="yblock tec">Tecnología</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NIVEL 5 -->
+      <div class="nivel-col">
+        <div class="nivel-col-head">NIVEL 5</div>
+        <div class="nivel-col-body">
+          <div class="tronc-section">
+            <div class="tronc-block">Lengua y Lit. V</div>
+            <div class="tronc-block">Matemática V</div>
+            <div class="tronc-block">Inglés V</div>
+          </div>
+          <div class="cuatri-row">
+            <div class="cuatri-col">
+              <div class="cuatri-label">1° cuatri</div>
+              <div class="yblock labgen">Cs.Soc.Hum.</div>
+              <div class="yblock ef">Ed.Física</div>
+            </div>
+            <div class="cuatri-col">
+              <div class="cuatri-label">2° cuatri</div>
+              <div class="yblock labgen">Cs.Naturales</div>
+              <div class="yblock ef">Ed.Física</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FORMACIÓN ORIENTADA -->
+  <div class="trayecto-outer">
+    <div class="trayecto-section-label">⭐ Formación Orientada (desde Nivel 3)</div>
+    <div class="years-grid">
+
+      <div class="nivel-col">
+        <div class="nivel-col-head" style="background:#b0bad0;color:#6070a0;">NIVEL 1</div>
+        <div class="nivel-col-body" style="min-height:56px;background:var(--gray-light);display:flex;align-items:center;justify-content:center;padding:10px;">
+          <span style="font-size:10px;color:#aab;font-weight:600;text-align:center;">Sin orientación</span>
+        </div>
+      </div>
+      <div class="nivel-col">
+        <div class="nivel-col-head" style="background:#b0bad0;color:#6070a0;">NIVEL 2</div>
+        <div class="nivel-col-body" style="min-height:56px;background:var(--gray-light);display:flex;align-items:center;justify-content:center;padding:10px;">
+          <span style="font-size:10px;color:#aab;font-weight:600;text-align:center;">Sin orientación</span>
+        </div>
+      </div>
+
+      <div class="nivel-col">
+        <div class="nivel-col-head">NIVEL 3</div>
+        <div class="nivel-col-body">
+          <div class="cuatri-row">
+            <div class="cuatri-col">
+              <div class="cuatri-label">1° cuatri</div>
+              <div class="yblock orient">Lab.Orient. ⭐</div>
+            </div>
+            <div class="cuatri-col">
+              <div class="cuatri-label">2° cuatri</div>
+              <div class="yblock orient">Taller Orient. ⭐</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nivel-col">
+        <div class="nivel-col-head">NIVEL 4</div>
+        <div class="nivel-col-body">
+          <div class="cuatri-row">
+            <div class="cuatri-col">
+              <div class="cuatri-label">1° cuatri</div>
+              <div class="yblock orient">Lab.Orient. ⭐</div>
+            </div>
+            <div class="cuatri-col">
+              <div class="cuatri-label">2° cuatri</div>
+              <div class="yblock orient">Taller Orient. ⭐</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nivel-col">
+        <div class="nivel-col-head">NIVEL 5</div>
+        <div class="nivel-col-body">
+          <div class="cuatri-row">
+            <div class="cuatri-col">
+              <div class="cuatri-label">1° cuatri</div>
+              <div class="yblock orient">Lab.Orient. ⭐</div>
+            </div>
+            <div class="cuatri-col">
+              <div class="cuatri-label">2° cuatri</div>
+              <div class="yblock orient">Taller Orient. ⭐</div>
+            </div>
+          </div>
+          <div style="padding:4px;">
+            <div class="yblock pvf">Proy. Vinculación Futuro — nivel completo</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Leyenda -->
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;">
+    <span style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#8a6e00;"><span style="width:13px;height:13px;background:rgba(245,197,24,0.6);border-radius:3px;"></span>Troncales (anuales)</span>
+    <span style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#1a8080;"><span style="width:13px;height:13px;background:rgba(78,205,196,0.25);border-radius:3px;"></span>Labs Form. General</span>
+    <span style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#405070;"><span style="width:13px;height:13px;background:rgba(80,100,140,0.15);border-radius:3px;"></span>Ed. Física</span>
+    <span style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#5a3b90;"><span style="width:13px;height:13px;background:rgba(130,90,200,0.16);border-radius:3px;"></span>Artes</span>
+    <span style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#c45a00;"><span style="width:13px;height:13px;background:rgba(255,140,66,0.22);border-radius:3px;"></span>Tecnología</span>
+    <span style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--orient-dark);"><span style="width:13px;height:13px;background:var(--orient-light);border-radius:3px;"></span>Orientación ⭐</span>
+    <span style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--orient-dark);"><span style="width:13px;height:13px;background:rgba(74,111,165,0.35);border-radius:3px;"></span>Proy. Vinculación Futuro</span>
+  </div>
+
+  <!-- Totales -->
+  <div style="background:var(--navy);color:white;border-radius:14px;padding:20px 24px;">
+    <div style="font-family:'Archivo',sans-serif;font-weight:800;font-size:13px;color:var(--teal);margin-bottom:12px;">📊 Total de espacios a acreditar</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;">
+      <div style="text-align:center;"><div style="font-size:22px;font-weight:900;font-family:'Archivo',sans-serif;color:var(--yellow);">15</div><div style="font-size:10.5px;opacity:.8;">Troncales (3×5)</div></div>
+      <div style="text-align:center;"><div style="font-size:22px;font-weight:900;font-family:'Archivo',sans-serif;color:var(--teal);">9</div><div style="font-size:10.5px;opacity:.8;">Labs Cs. Sociales</div></div>
+      <div style="text-align:center;"><div style="font-size:22px;font-weight:900;font-family:'Archivo',sans-serif;color:var(--teal);">9</div><div style="font-size:10.5px;opacity:.8;">Labs Cs. Naturales</div></div>
+      <div style="text-align:center;"><div style="font-size:22px;font-weight:900;font-family:'Archivo',sans-serif;color:#9aaBc0;">10</div><div style="font-size:10.5px;opacity:.8;">Talleres Ed. Física</div></div>
+      <div style="text-align:center;"><div style="font-size:22px;font-weight:900;font-family:'Archivo',sans-serif;color:#a076d8;">6</div><div style="font-size:10.5px;opacity:.8;">Talleres Artes</div></div>
+      <div style="text-align:center;"><div style="font-size:22px;font-weight:900;font-family:'Archivo',sans-serif;color:#FF8C42;">6</div><div style="font-size:10.5px;opacity:.8;">Talleres Tecnología</div></div>
+      <div style="text-align:center;"><div style="font-size:22px;font-weight:900;font-family:'Archivo',sans-serif;color:var(--orient);">3+3+1</div><div style="font-size:10.5px;opacity:.8;">Orientación</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PANEL: ESTRUCTURA CURRICULAR
+══════════════════════════════════════════ -->
+<div id="panel-estructura" class="panel">
+  <div class="section-label">Mapa curricular</div>
+  <div class="section-title">Estructura de la Formación</div>
+  <div class="section-desc">La propuesta distingue dos campos: Formación General (común a todos) y Formación Orientada (específica de cada orientación). Ambas se organizan en tres formatos de espacios curriculares. Pasá el cursor sobre cada ítem para ver detalles de duración, énfasis y distribución entre obligatorios y electivos.</div>
+
+  <div class="formation-diagram">
+    <div class="diagram-title">Formación General</div>
+    <div class="diagram-columns">
+      <!-- TRONCALES -->
+      <div class="diag-col">
+        <div class="diag-col-header" style="background:#F5C518;color:#1A2B4A;">📚 Espacios Troncales</div>
+        <div class="diag-item">
+          <div class="dot" style="background:#E8445A;"></div> Lengua y Literatura
+          <span class="badge yellow">5 niveles</span>
+          <div class="tooltip-box">
+            <div class="tooltip-row"><span class="tooltip-label">Duración:</span><span class="tooltip-val">1 nivel por año lectivo (I a V)</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Énfasis:</span><span class="tooltip-val">Estudio sistemático de aprendizajes fundacionales con metodologías activas</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Obligatorios:</span><span class="tooltip-val">5 (todos)</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Electivos:</span><span class="tooltip-val">No aplica</span></div>
+          </div>
+        </div>
+        <div class="diag-item">
+          <div class="dot" style="background:#2563EB;"></div> Matemática
+          <span class="badge yellow">5 niveles</span>
+          <div class="tooltip-box">
+            <div class="tooltip-row"><span class="tooltip-label">Duración:</span><span class="tooltip-val">1 nivel por año lectivo (I a V)</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Énfasis:</span><span class="tooltip-val">Estudio sistemático; proyectos, casos, talleres; articulable con otros espacios</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Obligatorios:</span><span class="tooltip-val">5 (todos)</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Electivos:</span><span class="tooltip-val">No aplica</span></div>
+          </div>
+        </div>
+        <div class="diag-item">
+          <div class="dot" style="background:#16a34a;"></div> Lengua Adicional
+          <span class="badge yellow">5 niveles</span>
+          <div class="tooltip-box">
+            <div class="tooltip-row"><span class="tooltip-label">Duración:</span><span class="tooltip-val">1 nivel por año lectivo (I a V)</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Énfasis:</span><span class="tooltip-val">Uso sistemático del idioma; en EEM 3: inglés con intensificación</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Obligatorios:</span><span class="tooltip-val">5 (todos)</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Electivos:</span><span class="tooltip-val">No aplica</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- LABORATORIOS -->
+      <div class="diag-col">
+        <div class="diag-col-header" style="background:var(--teal-dark);">🧪 Laboratorios</div>
+        <div class="diag-item">
+          <div class="dot" style="background:#4ECDC4;"></div> Cs. Sociales y Humanidades
+          <span class="badge">9 labs</span>
+          <div class="tooltip-box">
+            <div class="tooltip-row"><span class="tooltip-label">Duración:</span><span class="tooltip-val">1 cuatrimestre cada uno</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Énfasis:</span><span class="tooltip-val">Indagación interdisciplinaria: Historia, Geografía, Economía, Filosofía y Formación Ética</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Obligatorios:</span><span class="tooltip-val">4</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Electivos:</span><span class="tooltip-val">5 (a elegir de la oferta escolar)</span></div>
+          </div>
+        </div>
+        <div class="diag-item">
+          <div class="dot" style="background:#0891b2;"></div> Ciencias Naturales
+          <span class="badge">9 labs</span>
+          <div class="tooltip-box">
+            <div class="tooltip-row"><span class="tooltip-label">Duración:</span><span class="tooltip-val">1 cuatrimestre cada uno</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Énfasis:</span><span class="tooltip-val">Indagación interdisciplinaria: Biología, Físico-Química, Física y Química</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Obligatorios:</span><span class="tooltip-val">4</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Electivos:</span><span class="tooltip-val">5 (a elegir de la oferta escolar)</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- TALLERES -->
+      <div class="diag-col">
+        <div class="diag-col-header" style="background:#FF8C42;">🎨 Talleres</div>
+        <div class="diag-item">
+          <div class="dot" style="background:#7c3aed;"></div> Artes
+          <span class="badge red">6 talleres</span>
+          <div class="tooltip-box">
+            <div class="tooltip-row"><span class="tooltip-label">Duración:</span><span class="tooltip-val">1 cuatrimestre cada uno</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Énfasis:</span><span class="tooltip-val">Producción creativa en diversos lenguajes artísticos</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Obligatorios:</span><span class="tooltip-val">6 (a lo largo de la trayectoria)</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Electivos:</span><span class="tooltip-val">Sí: se elige entre opciones equivalentes</span></div>
+          </div>
+        </div>
+        <div class="diag-item">
+          <div class="dot" style="background:#0369a1;"></div> Tecnología
+          <span class="badge red">6 talleres</span>
+          <div class="tooltip-box">
+            <div class="tooltip-row"><span class="tooltip-label">Duración:</span><span class="tooltip-val">1 cuatrimestre cada uno</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Énfasis:</span><span class="tooltip-val">Diseño de soluciones; integración con otras disciplinas</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Obligatorios:</span><span class="tooltip-val">6 (a lo largo de la trayectoria)</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Electivos:</span><span class="tooltip-val">Sí: se elige entre opciones equivalentes</span></div>
+          </div>
+        </div>
+        <div class="diag-item">
+          <div class="dot" style="background:#506080;"></div> Educación Física
+          <span class="badge red">10 talleres</span>
+          <div class="tooltip-box">
+            <div class="tooltip-row"><span class="tooltip-label">Duración:</span><span class="tooltip-val">1 cuatrimestre cada uno</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Énfasis:</span><span class="tooltip-val">Actividad física, deportes y lenguajes del movimiento; continuidad en toda la trayectoria</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Obligatorios:</span><span class="tooltip-val">10 (a lo largo de la trayectoria)</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Electivos:</span><span class="tooltip-val">Sí: se elige entre opciones equivalentes</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="formation-diagram">
+    <div class="diagram-title">Formación Orientada</div>
+    <div class="diagram-columns">
+      <div class="diag-col">
+        <div class="diag-col-header" style="background:var(--teal-dark);">🔬 Laboratorios de la orientación</div>
+        <div class="diag-item">
+          <div class="dot" style="background:var(--teal-dark);"></div> Laboratorio orientado
+          <span class="badge" style="background:var(--teal-dark);">3 labs</span>
+          <div class="tooltip-box">
+            <div class="tooltip-row"><span class="tooltip-label">Duración:</span><span class="tooltip-val">1 cuatrimestre cada uno</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Énfasis:</span><span class="tooltip-val">Indagación con objetos propios de la orientación; contextos problematizadores del campo específico</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Obligatorios:</span><span class="tooltip-val">3 (todos)</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Electivos:</span><span class="tooltip-val">No aplica</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="diag-col">
+        <div class="diag-col-header" style="background:#d06020;">🛠️ Talleres de la orientación</div>
+        <div class="diag-item">
+          <div class="dot" style="background:#d06020;"></div> Taller orientado
+          <span class="badge red">3 talleres</span>
+          <div class="tooltip-box">
+            <div class="tooltip-row"><span class="tooltip-label">Duración:</span><span class="tooltip-val">1 cuatrimestre cada uno</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Énfasis:</span><span class="tooltip-val">Producción en el campo de la orientación; pueden articularse con organizaciones externas</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Obligatorios:</span><span class="tooltip-val">3 (todos)</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Electivos:</span><span class="tooltip-val">Sí: se elige entre opciones equivalentes de la escuela</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="diag-col">
+        <div class="diag-col-header" style="background:var(--orient);">🌍 Proyecto de vinculación con el futuro</div>
+        <div class="diag-item">
+          <div class="dot" style="background:var(--orient);"></div> Proyecto de egreso
+          <span class="badge yellow">1 proyecto</span>
+          <div class="tooltip-box">
+            <div class="tooltip-row"><span class="tooltip-label">Duración:</span><span class="tooltip-val">1 año lectivo completo (en Nivel 5)</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Énfasis:</span><span class="tooltip-val">Participación real en la comunidad; diálogo con el entorno; preparación para la vida post-escolar</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Obligatorios:</span><span class="tooltip-val">1 (obligatorio)</span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Electivos:</span><span class="tooltip-val">No aplica</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PANEL: ESPACIOS CURRICULARES
+══════════════════════════════════════════ -->
+<div id="panel-espacios" class="panel">
+  <div class="section-label">Formatos</div>
+  <div class="section-title">Los 3 tipos de espacios curriculares</div>
+  <div class="section-desc">Cada formato tiene un énfasis distinto y una lógica pedagógica propia. Hacé clic en cada tipo para explorar sus características.</div>
+
+  <div class="spaces-tabs">
+    <button class="space-tab active" onclick="showSpace('troncal',this)">Espacios Troncales</button>
+    <button class="space-tab"        onclick="showSpace('laboratorio',this)">Laboratorios</button>
+    <button class="space-tab"        onclick="showSpace('taller',this)">Talleres</button>
+  </div>
+
+  <!-- TRONCAL -->
+  <div id="space-troncal" class="space-content active">
+    <div class="space-header tronc"><h3>📚 Espacios Troncales</h3><p>Formación fundacional, sistemática y continua a lo largo de toda la secundaria.</p></div>
+    <div class="space-body">
+      <h4>Materias incluidas</h4>
+      <div class="chips">
+        <span class="chip teal">Lengua y Literatura I→V</span>
+        <span class="chip teal">Matemática I→V</span>
+        <span class="chip teal">Lengua Adicional I→V (Inglés)</span>
+      </div>
+      <h4>Duración</h4>
+      <div class="chips">
+        <span class="chip">1 nivel por año lectivo</span>
+        <span class="chip">5 niveles secuenciales</span>
+      </div>
+      <h4>Énfasis</h4>
+      <ul class="feature-list">
+        <li>Estudio regular y sistemático de aprendizajes fundacionales</li>
+        <li>Uso de metodologías activas: proyectos, casos y talleres</li>
+        <li>Progresión en complejidad a lo largo de la trayectoria</li>
+        <li>Posibilidad de articulación con laboratorios y talleres</li>
+      </ul>
+      <div class="info-row">
+        <div class="info-stat"><span class="num">5</span><small>niveles por materia</small></div>
+        <div class="info-stat"><span class="num teal">3</span><small>materias troncales</small></div>
+        <div class="info-stat"><span class="num">0</span><small>espacios electivos</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LABORATORIO -->
+  <div id="space-laboratorio" class="space-content">
+    <div class="space-header lab"><h3>🧪 Laboratorios</h3><p>Abordaje interdisciplinario a partir de contextos problematizadores del mundo natural y social.</p></div>
+    <div class="space-body">
+      <h4>Áreas</h4>
+      <div class="chips">
+        <span class="chip teal">Ciencias Sociales y Humanidades</span>
+        <span class="chip teal">Ciencias Naturales</span>
+      </div>
+      <h4>Duración</h4>
+      <div class="chips">
+        <span class="chip">1 cuatrimestre por laboratorio</span>
+        <span class="chip">Carga horaria variable según área</span>
+      </div>
+      <h4>Énfasis</h4>
+      <ul class="feature-list">
+        <li>Indagación, análisis y producción como experiencias centrales</li>
+        <li>Organización en torno a contextos problematizadores reales</li>
+        <li><strong>Cs. Sociales y Humanidades:</strong> integra Historia, Geografía, Economía, Filosofía y Formación Ética</li>
+        <li><strong>Cs. Naturales:</strong> integra Biología, Físico-Química, Física y Química</li>
+        <li>Posibilidad de articulación con troncales y talleres</li>
+      </ul>
+      <div class="info-row">
+        <div class="info-stat"><span class="num teal">9</span><small>labs por área</small></div>
+        <div class="info-stat"><span class="num">4</span><small>obligatorios</small></div>
+        <div class="info-stat"><span class="num yellow">5</span><small>electivos</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TALLER -->
+  <div id="space-taller" class="space-content">
+    <div class="space-header tall"><h3>🎨 Talleres</h3><p>Producción creativa, diseño de soluciones y uso inteligente del cuerpo.</p></div>
+    <div class="space-body">
+      <h4>Áreas</h4>
+      <div class="chips">
+        <span class="chip yellow">Artes (6 talleres)</span>
+        <span class="chip yellow">Tecnología (6 talleres)</span>
+        <span class="chip yellow">Educación Física (10 talleres)</span>
+      </div>
+      <h4>Duración</h4>
+      <div class="chips">
+        <span class="chip">1 cuatrimestre por taller</span>
+        <span class="chip">Carga horaria variable según área</span>
+      </div>
+      <h4>Énfasis</h4>
+      <ul class="feature-list">
+        <li>Producción creativa y entrenamiento reflexivo como eje</li>
+        <li>Diversidad de lenguajes y disciplinas en cada área</li>
+        <li>Pueden articularse con laboratorios de la formación general</li>
+        <li>Educación Física: se promueve continuidad durante toda la trayectoria</li>
+      </ul>
+      <div class="info-row">
+        <div class="info-stat"><span class="num" style="color:#405070;">10</span><small>talleres Ed. Física</small></div>
+        <div class="info-stat"><span class="num" style="color:#7c3aed;">6</span><small>talleres Artes</small></div>
+        <div class="info-stat"><span class="num" style="color:#c45a00;">6</span><small>talleres Tecnología</small></div>
+      </div>
+      <div style="margin-top:12px;padding:10px 14px;background:rgba(255,140,66,0.1);border-radius:8px;font-size:12.5px;color:var(--text-mid);">
+        ⭐ <strong>Todos los talleres son electivos</strong>: cada estudiante elige entre las opciones equivalentes que ofrece la escuela.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PANEL: EEM 3 DE 13 – ORIENTACIONES
+══════════════════════════════════════════ -->
+<div id="panel-eem" class="panel">
+  <div class="section-label">Nuestra escuela</div>
+  <div class="section-title">EEM N° 3 DE 13 – Formación específica</div>
+  <div class="section-desc">Además de la Formación General común, nuestra escuela ofrece dos orientaciones con recorridos específicos. Cada orientación suma 3 laboratorios + 3 talleres + 1 Proyecto de Vinculación con el Futuro.</div>
+
+  <!-- INGLÉS -->
+  <div class="ingles-badge">
+    <div class="ingles-flag">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- speech bubbles icon -->
+        <rect x="3" y="6" width="28" height="20" rx="5" stroke="#4ECDC4" stroke-width="2.5" fill="none"/>
+        <path d="M8 26 L6 32 L14 28" stroke="#4ECDC4" stroke-width="2" stroke-linejoin="round" fill="none"/>
+        <rect x="17" y="20" width="28" height="18" rx="5" stroke="rgba(78,205,196,0.5)" stroke-width="2" fill="none"/>
+        <path d="M40 38 L42 44 L34 40" stroke="rgba(78,205,196,0.5)" stroke-width="2" stroke-linejoin="round" fill="none"/>
+        <text x="10" y="21" font-size="11" font-weight="700" fill="#4ECDC4" font-family="Archivo,sans-serif">EN</text>
+        <text x="24" y="33" font-size="9" font-weight="700" fill="rgba(78,205,196,0.6)" font-family="Archivo,sans-serif">ES</text>
+      </svg>
+    </div>
+    <div class="ingles-text">
+      <h3>Intensificación en Inglés</h3>
+      <p>La EEM 3 cuenta con intensificación en Lengua Adicional Inglés. Esta propuesta profundiza el desarrollo de competencias comunicativas a lo largo de los cinco niveles del espacio troncal y favorece su articulación con laboratorios y talleres de ambas orientaciones. Contribuye a ampliar las oportunidades de estudio, trabajo y participación en contextos académicos y tecnológicos.</p>
+    </div>
+  </div>
+
+  <!-- ORIENTACIONES -->
+  <div class="orientacion-grid">
+
+    <!-- INFORMÁTICA -->
+    <div class="orient-card">
+      <div class="orient-card-header" style="background:#c45a00;">
+        <h3>💻 Orientación en Informática</h3>
+      </div>
+      <div class="orient-card-body">
+        <p style="font-size:12px;color:var(--text-mid);line-height:1.55;margin-bottom:8px;">Fundamentos y prácticas para la creación de sistemas digitales, indagación técnica y resolución computacional de problemas.</p>
+        <div style="font-size:11px;background:rgba(245,197,24,0.12);border-left:3px solid var(--yellow);padding:6px 10px;border-radius:0 6px 6px 0;color:#7a6000;margin-bottom:12px;line-height:1.5;">⚠️ <strong>Nota:</strong> Los nombres de labs y talleres son ejemplos orientadores. Los espacios curriculares reales serán definidos por los docentes según la oferta institucional.</div>
+
+        <div class="orient-item orient-item--expandable" onclick="toggleExpand(this)">
+          <span class="orient-tag lab">LAB · Obl.</span>
+          <span class="orient-item-title">Sistemas Digitales y Realidades Inmersivas</span>
+          <span class="orient-expand-icon">▾</span>
+        </div>
+        <div class="orient-detail">Indagación sobre hardware, evolución de microprocesadores y software de base para procesar realidades aumentadas e IA.<br><br><span style="font-size:11px;"><strong>Materias base:</strong> <strong>Estructura y Funcionamiento de los Sistemas Informáticos I</strong>, articulada con Física, Matemática (lógica) e Inglés.</span></div>
+
+        <div class="orient-item orient-item--expandable" onclick="toggleExpand(this)">
+          <span class="orient-tag lab">LAB · Obl.</span>
+          <span class="orient-item-title">Big Data y Biometría</span>
+          <span class="orient-expand-icon">▾</span>
+        </div>
+        <div class="orient-detail">Análisis de bases de datos masivas, modelos relacionales y las implicancias éticas de la privacidad en la ciudadanía digital.<br><br><span style="font-size:11px;"><strong>Materias base:</strong> <strong>Bases de Datos</strong> y <strong>Estructura y Funcionamiento de los Sistemas Informáticos II</strong>, integrando Biología, Formación Ética y Ciudadana (FEC) e Inglés.</span></div>
+
+        <div class="orient-item orient-item--expandable" onclick="toggleExpand(this)">
+          <span class="orient-tag lab">LAB · Obl.</span>
+          <span class="orient-item-title">IA, Robótica y el Futuro del Trabajo</span>
+          <span class="orient-expand-icon">▾</span>
+        </div>
+        <div class="orient-detail">Diseño de soluciones asistenciales mediante ingeniería de software y debate sobre el impacto de la automatización laboral.<br><br><span style="font-size:11px;"><strong>Materias base:</strong> <strong>Desarrollo de Aplicaciones Informáticas</strong>, articulando con Historia Orientada, Filosofía, Química (Nanomateriales) e Inglés.</span></div>
+
+        <div class="orient-item orient-item--expandable" onclick="toggleExpand(this)">
+          <span class="orient-tag tall">TALLER · Elec.</span>
+          <span class="orient-item-title">Identidad Digital y Creación con IA Generativa</span>
+          <span class="orient-expand-icon">▾</span>
+        </div>
+        <div class="orient-detail">Producción de sistemas de comunicación visual utilizando herramientas de inteligencia artificial.<br><br><span style="font-size:11px;"><strong>Materias base:</strong> <strong>Tratamiento de Imágenes por Medios Informáticos</strong>, integrada con Artes Visuales, Tecnologías de la Información y Lengua.</span></div>
+
+        <div class="orient-item orient-item--expandable" onclick="toggleExpand(this)">
+          <span class="orient-tag tall">TALLER · Elec.</span>
+          <span class="orient-item-title">Programación de Aplicaciones y Control Automático</span>
+          <span class="orient-expand-icon">▾</span>
+        </div>
+        <div class="orient-detail">Desarrollo de aplicaciones móviles y sistemas de control basados en robótica para necesidades escolares.<br><br><span style="font-size:11px;"><strong>Materias base:</strong> <strong>Taller de Programación y Tecnología de la Información (Robótica)</strong>, con apoyo de Matemática y Física.</span></div>
+
+        <div class="orient-item orient-item--expandable" onclick="toggleExpand(this)">
+          <span class="orient-tag tall">TALLER · Elec.</span>
+          <span class="orient-item-title">Gestión de Proyectos Tecnológicos con Impacto Social</span>
+          <span class="orient-expand-icon">▾</span>
+        </div>
+        <div class="orient-detail">Aplicación de metodologías ágiles y ciencia de datos para crear soluciones informáticas destinadas a ONGs.<br><br><span style="font-size:11px;"><strong>Materias base:</strong> <strong>Desarrollo de Proyectos de Producción</strong>, <strong>Metodologías de Proyectos</strong> y <strong>Tecnologías de la Información Orientada</strong>, integrando Economía y FEC.</span></div>
+
+        <div class="orient-item orient-item--expandable" onclick="toggleExpand(this)">
+          <span class="orient-tag proy">PROYECTO</span>
+          <span class="orient-item-title">Proyecto de Vinculación con el Futuro · duración anual</span>
+          <span class="orient-expand-icon">▾</span>
+        </div>
+        <div class="orient-detail">Integración final con foco en "La informática al servicio de la comunidad" a través de desarrollos con impacto social real.</div>
+      </div>
+    </div>
+
+    <!-- ENERGÍA Y SUSTENTABILIDAD -->
+    <div class="orient-card">
+      <div class="orient-card-header" style="background:#2BAAAA;">
+        <h3>♻️ Orientación en Energía y Sustentabilidad</h3>
+      </div>
+      <div class="orient-card-body">
+        <p style="font-size:12px;color:var(--text-mid);line-height:1.55;margin-bottom:8px;">Comprensión de sistemas energéticos complejos, innovación tecnológica y compromiso con el ambiente.</p>
+        <div style="font-size:11px;background:rgba(245,197,24,0.12);border-left:3px solid var(--yellow);padding:6px 10px;border-radius:0 6px 6px 0;color:#7a6000;margin-bottom:12px;line-height:1.5;">⚠️ <strong>Nota:</strong> Los nombres de labs y talleres son ejemplos orientadores. Los espacios curriculares reales serán definidos por los docentes según la oferta institucional.</div>
+
+        <div class="orient-item orient-item--expandable" onclick="toggleExpand(this)">
+          <span class="orient-tag lab">LAB · Obl.</span>
+          <span class="orient-item-title">Energía, Ambiente y Sociedad</span>
+          <span class="orient-expand-icon">▾</span>
+        </div>
+        <div class="orient-detail">Investigación sobre la matriz energética, el consumo eléctrico y los indicadores de impacto socioambiental.<br><br><span style="font-size:11px;"><strong>Materias base:</strong> <strong>Taller de modelización en Producción de energía y consumo</strong>, articulada con Físico-Química, Matemática, Tecnologías de la Información, FEC, Economía o Biología.</span></div>
+
+        <div class="orient-item orient-item--expandable" onclick="toggleExpand(this)">
+          <span class="orient-tag lab">LAB · Obl.</span>
+          <span class="orient-item-title">Energías Renovables Aplicadas al Territorio</span>
+          <span class="orient-expand-icon">▾</span>
+        </div>
+        <div class="orient-detail">Indagación técnica sobre energía solar, eólica y biomasa mediante el análisis de viabilidad territorial.<br><br><span style="font-size:11px;"><strong>Materias base:</strong> <strong>Taller de modelización en Cuidado del ambiente, ciencia y tecnología</strong>, conformada por la articulación de Física, Matemática y Geografía.</span></div>
+
+        <div class="orient-item orient-item--expandable" onclick="toggleExpand(this)">
+          <span class="orient-tag lab">LAB · Obl.</span>
+          <span class="orient-item-title">Gestión y Eficiencia Energética</span>
+          <span class="orient-expand-icon">▾</span>
+        </div>
+        <div class="orient-detail">Diseño de planes institucionales que integran auditoría energética, domótica y redes inteligentes (smart grids).<br><br><span style="font-size:11px;"><strong>Materias base:</strong> <strong>Taller de modelización en Recursos energéticos, ciencia y tecnología</strong> y <strong>Proyecto: Consumidores/as y productores/as</strong>, articulando con Física, Química y Tecnologías de la Información Orientada (Ciencia de Datos).</span></div>
+
+        <div class="orient-item orient-item--expandable" onclick="toggleExpand(this)">
+          <span class="orient-tag tall">TALLER · Elec.</span>
+          <span class="orient-item-title">Diseño de Prototipos Sustentables</span>
+          <span class="orient-expand-icon">▾</span>
+        </div>
+        <div class="orient-detail">Producción y construcción de dispositivos materiales simples como cargadores USB y calefactores solares.<br><br><span style="font-size:11px;"><strong>Materias base:</strong> Contenidos técnicos del campo de la <strong>Tecnología</strong> y las <strong>Artes</strong> para la construcción de dispositivos como cocinas solares o cargadores USB.</span></div>
+
+        <div class="orient-item orient-item--expandable" onclick="toggleExpand(this)">
+          <span class="orient-tag tall">TALLER · Elec.</span>
+          <span class="orient-item-title">Comunicación Ambiental y Ciudadanía</span>
+          <span class="orient-expand-icon">▾</span>
+        </div>
+        <div class="orient-detail">Creación de campañas de sensibilización y producción de podcasts o videos sobre consumo energético responsable.<br><br><span style="font-size:11px;"><strong>Materias base:</strong> <strong>Observatorio de participación ciudadana en Energía y calidad de vida</strong> y <strong>Seminario de Políticas en energía, ciencia y tecnología</strong>, integrando FEC, Lengua, TI y Arte.</span></div>
+
+        <div class="orient-item orient-item--expandable" onclick="toggleExpand(this)">
+          <span class="orient-tag tall">TALLER · Elec.</span>
+          <span class="orient-item-title">Proyecto de Futuro Sustentable</span>
+          <span class="orient-expand-icon">▾</span>
+        </div>
+        <div class="orient-detail">Diseño de emprendimientos energéticos y vinculación con "empleos verdes", universidades y sector productivo.<br><br><span style="font-size:11px;"><strong>Materias base:</strong> <strong>Observatorio de participación ciudadana en Matriz energética y leyes ambientales</strong>, <strong>Historia Orientada: Evolución de la matriz energética</strong> y <strong>Tecnología de la Información Orientada: Ciencia de Datos</strong>, articulada con Economía.</span></div>
+
+        <div class="orient-item orient-item--expandable" onclick="toggleExpand(this)">
+          <span class="orient-tag proy">PROYECTO</span>
+          <span class="orient-item-title">Proyecto de Vinculación con el Futuro · duración anual</span>
+          <span class="orient-expand-icon">▾</span>
+        </div>
+        <div class="orient-detail">Sintetiza el recorrido mediante el diseño e implementación de prototipos de transición energética escolar o comunitaria.</div>
+
+
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:14px;margin-bottom:28px;padding:14px 20px;background:rgba(74,111,165,0.08);border-left:4px solid var(--orient);border-radius:0 10px 10px 0;font-size:12.5px;color:var(--orient-dark);line-height:1.65;">
+    📌 Tal como establece el diseño, los contenidos de <strong>Historia Orientada</strong> y <strong>Tecnologías de la Información Orientada</strong> deben abordarse de manera integrada y obligatoria en las propuestas de todos los laboratorios y talleres de ambas orientaciones.
+  </div>
+
+  <div class="formation-diagram">
+    <div class="diagram-title">Recorrido de la orientación</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;text-align:center;">
+      <div style="background:rgba(78,205,196,0.1);border:2px solid var(--teal);border-radius:12px;padding:20px;">
+        <div style="font-size:32px;font-family:'Archivo',sans-serif;font-weight:900;color:var(--teal-dark);">3</div>
+        <div style="font-family:'Archivo',sans-serif;font-weight:800;font-size:13px;color:var(--navy);margin-top:4px;">Laboratorios</div>
+        <div style="font-size:11.5px;color:var(--text-mid);margin-top:4px;">de la orientación · 1 cuatrimestre c/u</div>
+      </div>
+      <div style="background:rgba(255,140,66,0.1);border:2px solid var(--orange-accent);border-radius:12px;padding:20px;">
+        <div style="font-size:32px;font-family:'Archivo',sans-serif;font-weight:900;color:#c45a00;">3</div>
+        <div style="font-family:'Archivo',sans-serif;font-weight:800;font-size:13px;color:var(--navy);margin-top:4px;">Talleres electivos</div>
+        <div style="font-size:11.5px;color:var(--text-mid);margin-top:4px;">de la orientación · 1 cuatrimestre c/u</div>
+      </div>
+      <div style="background:var(--orient-light);border:2px solid var(--orient);border-radius:12px;padding:20px;">
+        <div style="font-size:32px;font-family:'Archivo',sans-serif;font-weight:900;color:var(--orient-dark);">1</div>
+        <div style="font-family:'Archivo',sans-serif;font-weight:800;font-size:13px;color:var(--navy);margin-top:4px;">Proy. Vinculación con el Futuro</div>
+        <div style="font-size:11.5px;color:var(--text-mid);margin-top:4px;">duración anual</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PANEL: METODOLOGÍA
+══════════════════════════════════════════ -->
+<div id="panel-metodologia" class="panel">
+  <div class="section-label">Enfoque pedagógico</div>
+  <div class="section-title">¿Cómo enseñamos y aprendemos en la EEM 3 DE 13?</div>
+  <div class="section-desc">Nuestra escuela, como pionera de Secundaria Aprende, propone una experiencia educativa activa, situada y conectada con los desafíos tecnológicos y ambientales actuales.</div>
+
+  <!-- BLOQUE 1: 4 principios -->
+  <div class="metod-section">
+    <div class="metod-section-title"><span class="mtag">Enfoque</span> Enfoque de la enseñanza</div>
+    <hr class="metod-divider">
+    <ul class="metod-list">
+      <li><span class="metod-num">▸</span><span>Abordamos problemas complejos dialogando entre disciplinas.</span></li>
+      <li><span class="metod-num">▸</span><span>Enseñamos saberes en acción a través de desafíos auténticos.</span></li>
+      <li><span class="metod-num">▸</span><span>El progreso se vincula con el aprendizaje real, no con la promoción anual cerrada.</span></li>
+      <li><span class="metod-num">▸</span><span>Los alumnos toman decisiones sobre su trayecto y eligen sus espacios electivos.</span></li>
+    </ul>
+  </div>
+
+  <!-- BLOQUE 2: estrategias didácticas -->
+  <div class="metod-section">
+    <div class="metod-section-title"><span class="mtag" style="background:var(--teal-dark);">Estrategias</span> Estrategias Didácticas Centrales</div>
+    <hr class="metod-divider">
+    <div class="estrategia-block">
+      <div class="estrategia-title">🌍 Contextos Problematizadores <span style="font-size:11px;font-weight:600;color:var(--text-mid);">— El punto de partida</span></div>
+      <div class="estrategia-sub">Son recortes de la realidad centrados en problemas sociales, tecnológicos o ambientales relevantes para nuestras orientaciones.</div>
+      <div class="estrategia-sub"><strong>Propósito:</strong> Movilizar saberes previos, invitar al debate y construir conocimiento situado.</div>
+      <div class="estrategia-sub" style="margin-top:6px;padding:8px 12px;background:rgba(78,205,196,0.08);border-radius:6px;"><strong>Ejemplo Energía:</strong> "¿Es posible una Ciudad carbono neutral para 2050?"</div>
+    </div>
+    <div class="estrategia-block">
+      <div class="estrategia-title">🧩 Situaciones Problema <span style="font-size:11px;font-weight:600;color:var(--text-mid);">— El desafío en el aula</span></div>
+      <div class="estrategia-sub">Son propuestas que presentan un desafío auténtico donde el contenido no se transmite de forma directa, sino que el alumno lo construye buscando soluciones.</div>
+      <div class="estrategia-sub"><strong>Propósito:</strong> Generar conflicto cognitivo, fomentar el trabajo colaborativo y la argumentación crítica.</div>
+      <div class="estrategia-sub" style="margin-top:6px;padding:8px 12px;background:rgba(78,205,196,0.08);border-radius:6px;"><strong>Ejemplo Informática:</strong> "Diseñar un asistente de IA que brinde soluciones de asistencia considerando sus riesgos éticos."</div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 3: evaluación por capacidades -->
+  <div class="metod-section">
+    <div class="metod-section-title"><span class="mtag" style="background:var(--orange-accent);">Evaluación</span> Evaluación por Capacidades</div>
+    <hr class="metod-divider">
+    <div class="metod-desc">No evaluamos solo temas; acreditamos el dominio de estas cinco capacidades transversales. Pasá el cursor sobre cada una para ver qué implica.</div>
+    <div class="capacidades-grid">
+
+      <div class="cap-pill-wrap">
+        <div class="cap-pill">Autonomía</div>
+        <div class="cap-tooltip">Capacidad de los estudiantes de gestionar su propio proceso de aprendizaje: planificar, tomar decisiones, autorregularse y sostener compromisos con su trayecto formativo.</div>
+      </div>
+
+      <div class="cap-pill-wrap">
+        <div class="cap-pill">Comunicación</div>
+        <div class="cap-tooltip">Capacidad de expresar ideas con claridad y adecuación al contexto, en distintos formatos y lenguajes — oral, escrito, visual, técnico — incluyendo en inglés.</div>
+      </div>
+
+      <div class="cap-pill-wrap">
+        <div class="cap-pill">Pensamiento crítico y reflexivo</div>
+        <div class="cap-tooltip">Capacidad de analizar información, cuestionar supuestos, comparar perspectivas y construir argumentos fundamentados frente a problemas complejos.</div>
+      </div>
+
+      <div class="cap-pill-wrap">
+        <div class="cap-pill">Resolución de problemas</div>
+        <div class="cap-tooltip">Capacidad de identificar, formular y abordar problemas reales movilizando conocimientos de distintas disciplinas y proponiendo soluciones creativas y pertinentes.</div>
+      </div>
+
+      <div class="cap-pill-wrap">
+        <div class="cap-pill">Compromiso y participación</div>
+        <div class="cap-tooltip">Capacidad de implicarse activamente en la vida del grupo, del proyecto y de la comunidad, asumiendo responsabilidades y contribuyendo al trabajo colectivo.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BLOQUE 4: articulación e identidad -->
+  <div class="metod-section">
+    <div class="metod-section-title"><span class="mtag" style="background:var(--navy);">Identidad</span> Identidad pedagógica mediante la articulación entre áreas</div>
+    <hr class="metod-divider">
+    <div class="metod-desc">Secundaria Aprende promueve la articulación deliberada entre disciplinas: los espacios troncales, laboratorios y talleres no funcionan como compartimentos estancos, sino que se coordinan para que el aprendizaje sea más profundo, situado y significativo. Nuestra escuela, intensificada en inglés y con orientaciones en Informática y Energía, construye articulaciones específicas con esas identidades. Los siguientes son ejemplos posibles de esas articulaciones.</div>
+    <div class="articulacion-grid">
+      <div class="artic-item">
+        <strong>⚡ Orientación Energía + 📚 Inglés</strong>
+        Los alumnos investigan sobre termodinámica y eficiencia leyendo manuales técnicos y especificaciones de paneles solares en inglés.
+      </div>
+      <div class="artic-item">
+        <strong>💻 Orientación Informática + ⚖️ Formación Ética</strong>
+        En el laboratorio sobre "Grandes volúmenes de datos", se analizan las implicancias éticas del Big Data y la privacidad de la información.
+      </div>
+      <div class="artic-item">
+        <strong>🧪 LAB Cs. Naturales + 📐 Matemática</strong>
+        Se modelizan fenómenos de contaminación ambiental utilizando funciones, estadísticas y análisis de variables para proponer soluciones.
+      </div>
+      <div class="artic-item">
+        <strong>🔧 Taller Tecnología + 📖 Lengua y Literatura</strong>
+        Al cerrar un proyecto de desarrollo de software o automatización, los estudiantes producen documentación técnica y presentan sus decisiones de diseño comunicando con claridad y precisión.
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 5: cierre PVF -->
+  <div class="pvf-box">
+    <h4>🌍 Cierre del Trayecto: Proyecto de Vinculación con el Futuro (PVF)</h4>
+    <p>Todo este recorrido converge en el Proyecto de Vinculación con el Futuro, de duración anual, donde los estudiantes integran lo aprendido con el mundo laboral, los estudios superiores y el impacto social en su comunidad.</p>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  Infografía para uso docente · <strong>EEM N° 3 DE 13</strong> · Secundaria Aprende – Buenos Aires Ciudad
+</footer>
+
+<script>
+  function showPanel(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+  function showSpace(id, btn) {
+    document.querySelectorAll('.space-content').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.space-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('space-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+  function toggleExpand(el) {
+    el.classList.toggle('open');
+    const detail = el.nextElementSibling;
+    if (detail && detail.classList.contains('orient-detail')) {
+      detail.classList.toggle('open');
+    }
+  }
+</script>
+</body>
+</html>
